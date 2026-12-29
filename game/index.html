@@ -431,7 +431,7 @@ function personGeo(team,pose){const g=new Geo();
  const skin=team?[.74,.52,.38]:[.93,.72,.56];
  const skinD=skin.map(v=>v*.88);
  const hair=team?[.13,.09,.07]:[.42,.2,.1];
- const pants=[.17,.19,.26],pantsD=[.12,.13,.19];
+ const pants=[.23,.26,.34],pantsD=[.16,.18,.25];
  const shade=(c,f)=>c.map(v=>Math.min(1,v*f));
  /* ---- skeleton pivots per pose (metres, facing +z) ---- */
  let S;
@@ -440,29 +440,29 @@ function personGeo(team,pose){const g=new Geo();
   pelYaw:.1,shoYaw:-.16,
   shL:[-.2,1.13,.3],elL:[-.39,.94,-.04],wrL:[-.45,.68,-.32],
   shR:[.2,1.11,.34],elR:[.29,.79,.56],wrR:[.1,.43,.84],
-  hipL:[-.1,.8,-.1],kneeL:[-.17,.43,.38],ankL:[-.17,.1,.3],
-  hipR:[.1,.8,-.18],kneeR:[.15,.39,-.56],ankR:[.16,.17,-1.06]};
+  hipL:[-.11,.78,-.1],kneeL:[-.2,.42,.38],ankL:[-.2,.1,.28],
+  hipR:[.11,.78,-.18],kneeR:[.18,.4,-.54],ankR:[.2,.16,-1.0]};
  else if(pose==='sweep')S={ // hinged at hips, both hands on the broom shaft
-  pelvis:[0,.94,-.06],waist:[0,1.06,.04],chest:[0,1.25,.19],neck:[0,1.4,.31],head:[0,1.55,.43],
+  pelvis:[0,.9,-.06],waist:[0,1.03,.06],chest:[0,1.22,.24],neck:[0,1.36,.36],head:[0,1.5,.48],
   pelYaw:.2,shoYaw:-.24,
-  shL:[-.2,1.38,.27],elL:[-.31,1.17,.24],wrL:[-.04,1.03,.08],
-  shR:[.2,1.36,.34],elR:[.29,1.04,.2],wrR:[.04,.71,.24],
-  hipL:[-.1,.94,-.02],kneeL:[-.15,.53,.29],ankL:[-.15,.1,.23],
-  hipR:[.1,.94,-.1],kneeR:[.16,.51,-.31],ankR:[.17,.13,-.6]};
+  shL:[-.21,1.36,.3],elL:[-.3,1.14,.26],wrL:[-.04,1.0,.1],
+  shR:[.21,1.34,.36],elR:[.3,1.02,.22],wrR:[.04,.7,.26],
+  hipL:[-.11,.9,-.02],kneeL:[-.19,.5,.3],ankL:[-.2,.1,.2],
+  hipR:[.11,.9,-.1],kneeR:[.2,.52,-.28],ankR:[.22,.1,-.52]};
  else S={ // standing skip, weight even, arms relaxed with elbow bend
-  pelvis:[0,.97,0],waist:[0,1.1,.01],chest:[0,1.32,.02],neck:[0,1.48,.03],head:[0,1.66,.04],
+  pelvis:[0,.93,0],waist:[0,1.07,.01],chest:[0,1.3,.02],neck:[0,1.46,.03],head:[0,1.63,.04],
   pelYaw:.05,shoYaw:-.07,
-  shL:[-.205,1.44,.02],elL:[-.265,1.17,.05],wrL:[-.23,.92,.17],
-  shR:[.205,1.44,.02],elR:[.265,1.17,.05],wrR:[.23,.92,.17],
-  hipL:[-.1,.97,0],kneeL:[-.115,.51,.015],ankL:[-.12,.1,.01],
-  hipR:[.1,.97,0],kneeR:[.115,.51,.015],ankR:[.12,.1,.01]};
+  shL:[-.22,1.42,.02],elL:[-.27,1.16,-.02],wrL:[-.24,.93,.06],
+  shR:[.22,1.42,.02],elR:[.27,1.16,.0],wrR:[.25,.94,.1],
+  hipL:[-.11,.93,.01],kneeL:[-.16,.5,.06],ankL:[-.18,.1,.05],
+  hipR:[.11,.93,-.01],kneeR:[.15,.5,-.02],ankR:[.17,.1,-.06]};
  const mid=(a,b,t=.5)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
  /* ---- legs: thigh mass -> knee -> calf bulge -> ankle, side stripe ---- */
  for(const sd of[-1,1]){
   const hip=sd<0?S.hipL:S.hipR,knee=sd<0?S.kneeL:S.kneeR,ank=sd<0?S.ankL:S.ankR;
   const thighM=mid(hip,knee,.38),calfM=mid(knee,ank,.3);
-  g.limbProfile([hip,thighM,knee,calfM,ank],[.112,.102,.068,.074,.042],pants,18);
-  g.ellipsoid(knee[0],knee[1],knee[2]+.012,.062,.07,.064,pantsD,16);
+  g.limbProfile([hip,thighM,knee,calfM,ank],[.145,.13,.086,.09,.052],pants,18);
+  g.ellipsoid(knee[0],knee[1],knee[2]+.012,.075,.082,.075,pantsD,16);
   const stripeOff=p=>[p[0]+sd*.082,p[1],p[2]];
   g.limbProfile([stripeOff(mid(hip,knee,.15)),stripeOff(knee),[ank[0]+sd*.04,ank[1]+.06,ank[2]]],
    [.011,.01,.009],col,8);
@@ -470,8 +470,8 @@ function personGeo(team,pose){const g=new Geo();
   const trail=pose==='deliver'&&sd>0,back=pose==='sweep'&&sd>0;
   const toeZ=ank[2]+(trail?-.1:back?-.02:.1),pitch=trail?.85:back?.35:0;
   const sc=[ank[0],Math.max(.035,ank[1]-.055),toeZ];
-  g.ellipsoid(sc[0],sc[1]-.012,sc[2],.064,.022,.16,C.white,18,pitch);
-  g.ellipsoid(sc[0],sc[1]+.026,sc[2]-.012,.06,.052,.14,deep,18,pitch);
+  g.ellipsoid(sc[0],sc[1]-.012,sc[2],.075,.026,.185,C.white,18,pitch);
+  g.ellipsoid(sc[0],sc[1]+.03,sc[2]-.012,.07,.06,.16,deep,18,pitch);
   g.ellipsoid(sc[0],sc[1]+.014,sc[2]+(trail?-.1:.095),.05,.036,.05,C.white,16,pitch);
   for(let i=0;i<3;i++)g.box(sc[0],sc[1]+.062,sc[2]-.045+i*.04,.055,.01,.016,C.white);
   if(pose==='deliver'&&sd<0){const disc=new Geo();
@@ -483,10 +483,11 @@ function personGeo(team,pose){const g=new Geo();
   sec(S.pelvis,.185,.13,S.pelYaw),sec(mid(S.pelvis,S.waist,.6),.158,.11,S.pelYaw*.7)],
   (a,y)=>shade(pants,.9+.1*Math.abs(Math.cos(a))),30);
  const chestBandY=S.chest[1];
- g.loft([sec(mid(S.pelvis,S.waist,.45),.162,.112,S.pelYaw*.7),
-  sec(S.waist,.178,.12,S.pelYaw*.3),sec(mid(S.waist,S.chest,.55),.168,.115,S.shoYaw*.4),
-  sec(S.chest,.21,.14,S.shoYaw),sec(mid(S.chest,S.neck,.6),.205,.13,S.shoYaw),
-  sec(S.neck,.165,.11,S.shoYaw),sec([0,S.neck[1]+.045,S.neck[2]],.075,.065,S.shoYaw)],
+ g.loft([sec([0,S.pelvis[1]-.21,S.pelvis[2]],.215,.15,S.pelYaw),
+  sec(mid(S.pelvis,S.waist,.2),.2,.14,S.pelYaw*.7),
+  sec(S.waist,.202,.135,S.pelYaw*.3),sec(mid(S.waist,S.chest,.55),.185,.125,S.shoYaw*.4),
+  sec(S.chest,.235,.15,S.shoYaw),sec(mid(S.chest,S.neck,.6),.225,.14,S.shoYaw),
+  sec(S.neck,.17,.115,S.shoYaw),sec([0,S.neck[1]+.045,S.neck[2]],.08,.07,S.shoYaw)],
   (a,y)=>{
    const front=Math.sin(a),side=Math.abs(Math.cos(a));
    let c=col;
@@ -496,52 +497,37 @@ function personGeo(team,pose){const g=new Geo();
    const fold=.93+.07*Math.sin(a*9+y*26);                  // cloth folds
    const ao=y<S.waist[1]+.04?.88:1;                        // hem shadow
    return shade(c,fold*ao)},34);
- /* back number (pixel digit on the jersey back) */
- const digits={'7':['111','001','010','010','010'],'3':['111','001','011','001','111']};
- const pat=digits[team?'3':'7'],spine=norm(sub(S.neck,S.waist));
- const backC=mid(S.chest,S.neck,.25);
- for(let r=0;r<5;r++)for(let cI=0;cI<3;cI++){if(pat[r][cI]!=='1')continue;
-  const up=(2-r)*.042,right=(cI-1)*.04;
-  g.box(backC[0]+right,backC[1]+spine[1]*up,backC[2]-.138+spine[2]*up,
-   .034,.038,.016,C.white,S.shoYaw)}
  /* ---- arms: deltoid, tapered sleeve, elbow, cuff, glove with thumb ---- */
  for(const sd of[-1,1]){
   const sh=sd<0?S.shL:S.shR,el=sd<0?S.elL:S.elR,wr=sd<0?S.wrL:S.wrR;
-  g.ellipsoid(sh[0],sh[1]+.005,sh[2],.08,.088,.082,col,18);
-  g.limbProfile([sh,mid(sh,el,.4),el],[.072,.066,.05],col,16);
+  g.ellipsoid(sh[0]-sd*.035,sh[1]+.005,sh[2],.078,.075,.08,col,18);
+  g.limbProfile([sh,mid(sh,el,.4),el],[.082,.074,.056],col,16);
   g.limbProfile([[sh[0]+sd*.055,sh[1],sh[2]],[el[0]+sd*.04,el[1],el[2]]],[.011,.01],C.white,8);
   g.ellipsoid(el[0],el[1],el[2],.044,.046,.044,dark,14);
-  g.limbProfile([el,mid(el,wr,.45),wr],[.052,.048,.036],dark,16);
+  g.limbProfile([el,mid(el,wr,.45),wr],[.06,.055,.042],dark,16);
   g.sphere(wr[0],wr[1],wr[2],.036,C.white,14);             // cuff
   const grip=pose!=='stand';
   const palm=mid(wr,[wr[0],wr[1]-.09,wr[2]+(grip?.03:.02)]);
-  g.ellipsoid(palm[0],palm[1],palm[2],.036,.052,.024,[.16,.17,.2],16,grip?.5:.15);
-  g.limb([palm[0]-sd*.03,palm[1]+.01,palm[2]+.01],
-   [palm[0]-sd*.055,palm[1]-.035,palm[2]+.03],.013,.011,[.16,.17,.2],10); // thumb
-  for(let f=0;f<3;f++){const fx=palm[0]+(f-1)*.02;
-   g.limb([fx,palm[1]-.045,palm[2]+.008],
-    [fx,palm[1]-(grip?.075:.095),palm[2]+(grip?.035:.014)],.0095,.008,[.16,.17,.2],8)}}
+  g.ellipsoid(palm[0],palm[1]-.015,palm[2],.045,.065,.032,[.16,.17,.2],16,grip?.5:.15); // mitten glove, no stick fingers
+  g.ellipsoid(palm[0]-sd*.04,palm[1]-.01,palm[2]+.015,.018,.032,.018,[.16,.17,.2],10,grip?.5:.15)} // thumb
  /* ---- neck, head, face, hair, cap ---- */
  const hd=S.head,lookDown=pose==='stand'?.04:.17;
- g.limb([S.neck[0],S.neck[1]-.02,S.neck[2]],[hd[0],hd[1]-.085,hd[2]-.01],.047,.044,skin,14);
+ g.limb([S.neck[0],S.neck[1]-.02,S.neck[2]],[hd[0],hd[1]-.08,hd[2]-.01],.055,.052,skin,14);
  const collar=new Geo();
- collar.lathe([[.072,S.neck[1]+.01],[.078,S.neck[1]+.055],[.062,S.neck[1]+.085]],deep,24,1,0,S.neck[2]);
+ collar.lathe([[.07,S.neck[1]-.01],[.075,S.neck[1]+.03],[.06,S.neck[1]+.055]],deep,24,1,0,S.neck[2]);
  g.v.push(...collar.v);
- g.ellipsoid(hd[0],hd[1]+.018,hd[2]-.02,.104,.126,.112,hair,22,lookDown*.6); // hair mass
- g.ellipsoid(hd[0],hd[1],hd[2],.098,.122,.107,skin,24,lookDown*.6);          // skull
- g.ellipsoid(hd[0],hd[1]-.072,hd[2]+.028,.062,.055,.07,skin,18,lookDown*.6); // jaw/chin
- for(const sd of[-1,1]){
-  g.ellipsoid(hd[0]+sd*.09,hd[1]-.005,hd[2]-.005,.014,.026,.02,skinD,10);   // ears
-  g.ellipsoid(hd[0]+sd*.033,hd[1]+.014-lookDown*.03,hd[2]+.094,.0135,.008,.007,[.08,.06,.05],10); // eyes
-  g.box(hd[0]+sd*.034,hd[1]+.038-lookDown*.03,hd[2]+.092,.034,.008,.01,hair,sd*.18)} // brows
- g.limb([hd[0],hd[1]-.008,hd[2]+.096],[hd[0],hd[1]-.04,hd[2]+.122],.015,.011,skinD,10); // nose
- g.box(hd[0],hd[1]-.07,hd[2]+.086,.034,.007,.01,[.45,.18,.16]);              // mouth
- if(!team)g.limbProfile([[0,hd[1]+.05,hd[2]-.1],[.01,hd[1]-.14,hd[2]-.16],
-  [.015,S.chest[1]+.02,S.chest[2]-.17]],[.034,.028,.017],hair,12);           // ponytail
+ g.ellipsoid(hd[0],hd[1],hd[2],.1,.124,.108,skin,24,lookDown*.6);            // skull (clean, no dot face)
+ g.ellipsoid(hd[0],hd[1]-.068,hd[2]+.022,.06,.052,.066,skin,18,lookDown*.6); // jaw/chin
+ g.ellipsoid(hd[0],hd[1]+.07,hd[2]-.038,.102,.075,.098,hair,22,lookDown*.6);  // hair: crown/back only, neck stays skin
+ for(const sd of[-1,1])
+  g.ellipsoid(hd[0]+sd*.093,hd[1]-.01,hd[2]-.005,.012,.024,.018,skinD,10);  // ears
+ g.ellipsoid(hd[0],hd[1]-.028,hd[2]+.1,.016,.028,.02,skinD,12,lookDown*.6); // subtle nose bridge only
+ if(!team)g.limbProfile([[.02,hd[1]+.06,hd[2]-.1],[.045,hd[1]-.08,hd[2]-.15],
+  [.055,S.neck[1]-.02,S.neck[2]-.16]],[.036,.03,.02],hair,12);                // ponytail to shoulders
  const cap=new Geo();                                                         // cap dome
- cap.lathe([[.104,hd[1]+.045],[.1,hd[1]+.095],[.072,hd[1]+.135],[.001,hd[1]+.152]],col,26,1,0,hd[2]-.008);
+ cap.lathe([[.113,hd[1]+.018],[.108,hd[1]+.09],[.08,hd[1]+.132],[.001,hd[1]+.15]],col,26,1,0,hd[2]-.008);
  g.v.push(...cap.v);
- g.ellipsoid(hd[0],hd[1]+.062-lookDown*.02,hd[2]+.108,.07,.01,.072,dark,20,.18); // brim
+ g.ellipsoid(hd[0],hd[1]+.052-lookDown*.02,hd[2]+.115,.068,.009,.07,dark,20,.18); // brim
  g.sphere(hd[0],hd[1]+.15,hd[2]-.008,.016,C.white,10);                        // button
  return g.build()}
 const personMesh={};
