@@ -31,7 +31,7 @@ SHOTS_DIR = ROOT / "screenshots"
 # (demo mode in the URL, file written under screenshots/)
 SHOTS = [
     ("hero", "01-hero-cover.jpg"),
-    ("house", "02-house-battle.jpg"),
+    ("aim", "02-house-battle.jpg"),
     ("sweep", "03-sweeping.jpg"),
     ("final", "04-overhead-sheet.jpg"),
 ]

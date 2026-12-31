@@ -1,4 +1,4 @@
-# Granite & Frost — TRUE 3D Championship Curling: Aurora Wind Bends the Curl, Cracking Ice Grabs the Stone, 8-Rival Tournament, 12 Endgame Challenges, 3 Venues, 8 Achievements
+# Granite & Frost — TRUE 3D Championship Curling: Aurora Wind Bends the Curl, Cracking Ice Grabs the Stone, 8-Rival Tournament, 12 Endgame Challenges, 3 Venues, 8 Achievements · Drag-Aim Ghost Preview · Sweep-Timing Combos · Replay
 
 **Aurora gusts bend your curl · cracking-ice patches grab and kick stones ·
 8-rival tournament ladder (guard wall → champion) · 12 endgame challenges ·
@@ -59,11 +59,14 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 | Input | Action |
 |---|---|
-| **Mouse / ← →** | Aim (dotted preview shows the curl) |
-| **Q / E** | Handle turn — how much the stone curls |
+| **Drag back & release** | Slingshot delivery — golden ghost simulates curl + wind + cracks to predicted rest |
+| **Mouse / ← →** | Aim |
+| **Q / E / wheel** | Spin dial — handle turn, how much the stone curls |
 | **Hold SPACE, release** | Charge power and deliver |
-| **Hold S** | **Sweep!** Less friction, straighter line, ice spray |
-| **C** | Camera (follow / overhead) |
+| **Tap S / click on green** | **Sweep-timing mini-game** — perfect taps build a combo carry |
+| **P** | Replay your last stone as a ghost |
+| **Wheel / drag right** | Zoom / orbit camera |
+| **C** | Camera (follow / overhead / broadcast, smoothed) |
 | **T** | Tournament ladder (8 rivals) |
 | **N** | Next endgame challenge (12 total) |
 | **V** | Next venue (3 total) |

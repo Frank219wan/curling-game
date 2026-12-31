@@ -36,16 +36,31 @@ kbd{background:#16324f;border:1px solid #6fa8cf;border-bottom-width:3px;border-r
 #banner .card{padding:34px 54px;text-align:center}
 #banner h2{font-size:46px;margin:0 0 8px;letter-spacing:2px}#banner p{font-size:20px;margin:6px 0}
 button{font:inherit;font-size:18px;padding:10px 26px;border-radius:10px;border:1px solid #9fd0ff;background:linear-gradient(#2b7fc4,#1557b8);color:#fff;cursor:pointer}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 52%,rgba(2,6,14,.55) 100%);z-index:3}
+#coach{left:18px;top:96px;padding:12px 16px;max-width:300px;font-size:15px;line-height:1.55;display:none}
+#coach b{color:#ffd76a;letter-spacing:1px}
+#sweepbar{left:50%;bottom:118px;transform:translateX(-50%);padding:10px 18px;display:none;text-align:center;font-size:15px;letter-spacing:1px}
+#sweeptrack{position:relative;width:380px;height:18px;border:1px solid #9fd0ff;border-radius:9px;background:linear-gradient(90deg,#274b73,#7a5a1e 38%,#2e9e5b 46%,#2e9e5b 54%,#7a5a1e 62%,#274b73);margin-top:6px}
+#sweepneedle{position:absolute;top:-4px;width:5px;height:24px;background:#fff;border-radius:3px;box-shadow:0 0 10px #fff}
+#combo{color:#7dffc8;font-weight:bold}
+#spinwrap{display:flex;align-items:center;gap:8px}
+#spindial{width:34px;height:34px;border-radius:50%;border:2px solid #9fd0ff;position:relative;background:radial-gradient(circle at 35% 30%,#5a6b7d,#232d38)}
+#spinhandle{position:absolute;left:50%;top:50%;width:24px;height:6px;margin:-3px 0 0 -12px;border-radius:3px;background:linear-gradient(90deg,#ff5347,#ffd76a)}
+#replaychip{right:18px;bottom:64px;padding:8px 14px;display:none;font-size:14px}
+#pop{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);font-size:54px;font-weight:bold;letter-spacing:3px;color:#ffd76a;text-shadow:0 4px 24px #000;opacity:0;pointer-events:none;z-index:6;transition:opacity .25s}
 #help{display:none;right:18px;bottom:18px;padding:10px 14px;font-size:13px;line-height:1.65;color:#cfe7fa}
 </style></head><body>
-<canvas id="gl"></canvas>
-<div class="panel" id="title"><h1>Granite &amp; Frost</h1><p>Aurora Wind · Cracking Ice</p></div>
+<canvas id="gl"></canvas><div id="vig"></div><div id="pop"></div>
+<div class="panel" id="title"><h1>Granite &amp; Frost</h1><p>Drag-Aim · Sweep Timing · Replay</p></div>
 <div class="panel" id="modes"></div>
 <div id="ladder"><div class="panel card" id="laddercard"></div></div>
 <div class="panel" id="score"></div>
 <div class="panel" id="stones"></div>
+<div class="panel" id="coach"></div>
+<div class="panel" id="sweepbar">🧹 SWEEP TIMING — tap <kbd>S</kbd> / click in the <span style="color:#7dffc8">green</span>! <span id="combo"></span><div id="sweeptrack"><div id="sweepneedle"></div></div></div>
+<div class="panel" id="replaychip">↺ <kbd>P</kbd> replay last stone · wheel zoom · drag right side to orbit</div>
 <div class="panel" id="msg">Aim with the mouse — hold SPACE to charge, release to deliver.</div>
-<div class="panel" id="controls"><span>Power</span><div class="meter"><i id="powerfill"></i></div><span>Curl <kbd>Q</kbd>/<kbd>E</kbd></span><div class="meter" id="curlmeter"><i id="curlfill"></i></div><span><kbd>SPACE</kbd> deliver · hold <kbd>S</kbd> sweep!</span></div>
+<div class="panel" id="controls"><span>Power</span><div class="meter"><i id="powerfill"></i></div><span id="spinwrap">Spin <span id="spindial"><span id="spinhandle"></span></span><kbd>Q</kbd>/<kbd>E</kbd></span><div class="meter" id="curlmeter"><i id="curlfill"></i></div><span>🖱 drag back &amp; release to deliver · tap <kbd>S</kbd> on green to sweep</span></div>
 <div class="panel" id="help">Mouse / ← → aim<br>Q / E handle turn (curl)<br>Hold SPACE power, release<br>Hold S while sliding: sweep<br>C camera · R restart</div>
 <div id="banner"><div class="panel card"><h2 id="bannertitle"></h2><p id="bannertext"></p><button id="again">Play again</button></div></div>
 <script>
@@ -65,17 +80,23 @@ uniform float gloss;uniform float emis;uniform float fogAmt;uniform float texAlp
 void main(){vec3 base=vc;float aOut=alpha;if(useTex>.5){vec4 tx=texture2D(tex,vu);base*=tx.rgb;if(texAlpha>.5)aOut*=tx.a;}
 vec3 N=normalize(vn);if(!gl_FrontFacing)N=-N;
 vec3 V=normalize(cam-wp);
-vec3 hemi=mix(vec3(.16,.2,.3),vec3(.62,.72,.88),N.y*.5+.5);
+vec3 hemi=mix(vec3(.10,.14,.24),vec3(.38,.48,.64),N.y*.5+.5);
 vec3 L1=normalize(vec3(-.4,.9,.3));float d1=max(dot(N,L1),0.);
 vec3 L2=normalize(vec3(.65,.55,-.45));float d2=max(dot(N,L2),0.);
-vec3 col=base*(hemi+.95*d1*vec3(1.,.97,.9)+.34*d2*vec3(.55,.7,1.));
+vec3 col=base*(hemi+.78*d1*vec3(1.,.97,.9)+.3*d2*vec3(.55,.7,1.));
 vec3 H=normalize(L1+V);col+=pow(max(dot(N,H),0.),gloss)*gloss*.012*vec3(1.,.98,.92);
 vec3 H2=normalize(L2+V);col+=pow(max(dot(N,H2),0.),gloss)*gloss*.005*vec3(.6,.78,1.);
 float fres=pow(1.-max(dot(N,V),0.),3.);col+=fres*.14*vec3(.55,.75,1.)*min(gloss*.02,1.);
 col+=base*emis;
-float d=length(cam-wp);float f=smoothstep(42.,110.,d)*fogAmt;
-col=mix(col,vec3(.03,.07,.14),f);
-col=pow(col,vec3(.94));
+/* broadcast spotlight pool over the sheet */
+float pool=exp(-pow(length(wp.xz-vec2(0.,2.))/17.,2.));
+col*=0.72+0.55*pool;
+col+=vec3(.10,.16,.24)*pool*max(N.y,0.)*min(gloss*.01,1.2);
+float d=length(cam-wp);float f=smoothstep(38.,105.,d)*fogAmt;
+col=mix(col,vec3(.015,.035,.075),f);
+/* filmic curve + gentle saturation */
+col=col*(2.51*col+.03)/(col*(2.43*col+.59)+.14);
+float lum=dot(col,vec3(.299,.587,.114));col=mix(vec3(lum),col,1.12);
 gl_FragColor=vec4(col,aOut);}`;
 function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);
  if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o}
@@ -119,7 +140,7 @@ const iceTex=makeTex(1024,2048,(g,W,H)=>{
   rg.addColorStop(0,`rgba(255,255,255,${.05+rnd()*.1})`);rg.addColorStop(1,'rgba(255,255,255,0)');
   g.fillStyle=rg;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
  for(let i=0;i<65000;i++){const x=rnd()*W,y=rnd()*H; // pebble grain
-  g.fillStyle=rnd()<.5?'rgba(255,255,255,.75)':'rgba(105,150,195,.6)';
+  g.fillStyle=rnd()<.5?'rgba(235,245,255,.38)':'rgba(80,125,175,.55)';
   g.fillRect(x,y,2.4,2.4)}
  for(let i=0;i<900;i++){const x=rnd()*W,y=rnd()*H,a=rnd()*7,l=8+rnd()*70; // skate scratches
   g.strokeStyle=`rgba(255,255,255,${.12+rnd()*.3})`;g.lineWidth=.8;
@@ -189,10 +210,7 @@ const crowdTex=makeTex(1024,512,(g,W,H)=>{
     g.beginPath();g.arc(jx,jy-7,7,Math.PI,0);g.fill()}}}
 },true);
 function boardTexFn(){return makeTex(2048,128,(g,W,H)=>{
- const ads=[['#0d3f7d','AURORA ARENA','#fff'],['#b8121f','GRANITE & FROST','#fff'],
-  ['#e8b93a','FROST CUP 2026','#1a2432'],['#123','NORTHPEAK ICE','#9fd0ff'],
-  ['#0d6e5a','SWEEP! SPORTS','#fff'],['#f2f4f8','GLACIER AIR','#0d3f7d'],
-  ['#5a2d82','POLAR LIGHTS TV','#fff'],['#c8561a','HAMMER TIME','#fff']];
+ const ads=[['#0a2547','AURORA ARENA','#e8f2fc'],['#101820','GRANITE & FROST','#d8b25a'],['#e8eef4','FROST CUP 2026','#0a2547'],['#123a5e','POLAR LIGHTS TV','#fff'],['#1a1a1e','NORTHPEAK','#e8f2fc'],['#0d3f7d','GLACIER AIR','#fff'],['#e8eef4','HAMMER TIME','#b8121f'],['#14202e','SWEEP! SPORTS','#d8b25a']];
  ads.forEach((a,i)=>{const x=i*256;g.fillStyle=a[0];g.fillRect(x,0,256,H);
   g.fillStyle='rgba(255,255,255,.14)';g.fillRect(x,0,256,12);
   g.fillStyle=a[2];g.font='700 33px Georgia';g.textAlign='center';
@@ -409,7 +427,7 @@ function buildArena(){
         led:led.build(),glass:glass.build(),screens:screens.build()}}
 const flagMeshes=[];
 const arena=buildArena();
-const iceGeo=(()=>{const g=new Geo();g.quad([-6,0,16],[6,0,16],[6,0,-18],[-6,0,-18],[.8,.87,.96],[[0,1],[1,1],[1,0],[0,0]]);return g.build()})();
+const iceGeo=(()=>{const g=new Geo();g.quad([-6,0,16],[6,0,16],[6,0,-18],[-6,0,-18],[.62,.74,.92],[[0,1],[1,1],[1,0],[0,0]]);return g.build()})();
 /* ---- stone: lathe-turned granite body, inlaid top, forged handle ---- */
 function stoneParts(team){const col=team?C.blue:C.red;
  const body=new Geo();
@@ -584,6 +602,17 @@ const CHALLENGES=Array.from({length:12},(_,i)=>({
 const ACHIEVEMENTS=['🎯 Button Draw','💥 Takeout','🧹 Sweep Carry','🌌 Wind Rider','🧊 Crack Survivor',
  '🏆 End Winner','👑 Tournament Champion','⭐ Challenge Star'];
 let venueIdx=0,rivalIdx=0,challengeIdx=-1,unlocked=new Set(),windNow=0;
+let drag=null,zoom=1,orbit=0,camEye=null,camTgt=null,sweepCombo=0,sweepBoost=0,coachStep=0;
+let replayPath=[],replayGhost=null,lastPath=[],rings=[],popTimer=0;
+function pop(t){const e=$('pop');e.textContent=t;e.style.opacity=1;popTimer=1.4}
+function coach(){const c=$('coach');const tips=[
+ '<b>COACH 1/4 · AIM</b><br>Drag back anywhere on the ice — the golden line simulates curl, wind & cracks. Release to deliver.',
+ '<b>COACH 2/4 · SPIN</b><br>Q/E (or mouse wheel) turns the handle. More spin = more curl as the stone slows.',
+ '<b>COACH 3/4 · SWEEP</b><br>While it slides, tap S when the needle crosses the green. Perfect timing = combo carry!',
+ '<b>COACH 4/4 · CAMERA</b><br>C cycles follow / overhead / broadcast. Wheel zooms, P replays your last stone.'];
+ if(coachStep>=tips.length){c.style.display='none';return}
+ c.style.display='block';c.innerHTML=tips[coachStep]+'<br><small style="color:#a9d4f5">click coach to dismiss · '+(coachStep+1)+'/4</small>'}
+
 let cracks=[];
 function layoutCracks(){cracks=[];const n=VENUES[venueIdx].cracks;
  for(let i=0;i<n;i++)cracks.push({x:Math.sin(i*2.7+venueIdx)*2.2,z:.5+i*2.7,r:1.15,
@@ -623,7 +652,7 @@ function updateHUD(){const s=$('score');
  <div id="ends">${Array.from({length:ENDS},(_,i)=>`<div class="endcell ${i===endNo-1?'cur':''}">${endScores[i]?endScores[i][0]+'–'+endScores[i][1]:'End '+(i+1)}</div>`).join('')}</div>`;
  $('stones').innerHTML=[0,1].map(t=>`<div>${t?'BLUE':'YOU&nbsp;&nbsp;'} ${Array.from({length:PER},(_,i)=>`<span class="pip ${t?'blue':'red'} ${i<thrown[t]?'used':''}"></span>`).join('')}</div>`).join('')}
 function throwStone(team,aim,pwr,crl){const sp=4.6+pwr*4.4;
- const st={team,x:0,z:-15.4,vx:aim*sp*.16,vz:sp,curl:crl,spin:crl*2.2,rot:0,moving:true,dead:false};
+ lastPath=[];sweepCombo=0;const st={team,x:0,z:-15.4,vx:aim*sp*.16,vz:sp,curl:crl,spin:crl*2.2,rot:0,moving:true,dead:false};
  stones.push(st);thrown[team]++;active=st;phase='slide';trail=[];updateHUD();return st}
 function aiThrow(){
  const rival=RIVALS[rivalIdx],err=1.15-rival.skill;
@@ -640,7 +669,7 @@ function physics(dt){let any=false;
  for(const s of stones){if(s.dead||!s.moving)continue;any=true;
   const sp=Math.hypot(s.vx,s.vz);if(sp<.045){s.moving=false;s.vx=s.vz=0;continue}
   const swept=(s===active&&sweeping&&s.team===0)||(s===active&&s.team===1&&sp<3.2);
-  let fric=swept?.30:.46;
+  let fric=swept?.30:.46;if(s===active&&sweepBoost>0)fric*=.45;
   /* cracking ice: rough patches grab the stone and kick it sideways */
   for(const c of cracks){const d=Math.hypot(s.x-c.x,s.z-c.z);
    if(d<c.r){fric+=.55*(1-d/c.r);s.vx+=Math.sin(c.z*3+s.z*7)*dt*.5;
@@ -652,7 +681,7 @@ function physics(dt){let any=false;
   s.vx+=s.curl*dt*.16*Math.min(1,sp/3);
   const ns=Math.max(0,sp-fric*dt);s.vx*=ns/sp;s.vz*=ns/sp;
   s.x+=s.vx*dt;s.z+=s.vz*dt;s.rot+=s.spin*dt;
-  if(s===active){trail.push([s.x,s.z,swept?1:0]);if(trail.length>260)trail.shift();
+  if(s===active){lastPath.push([s.x,s.z]);trail.push([s.x,s.z,swept?1:0]);if(trail.length>260)trail.shift();
    if(swept&&Math.random()<.7)spray.push({x:s.x+(Math.random()-.5)*.4,y:.06,z:s.z+.25,vx:(Math.random()-.5)*.8,vy:Math.random()*1.1,vz:-.6-Math.random(),life:.5})}
   if(Math.abs(s.x)>SHEET_W+.1||s.z>BACK_Z+.4||s.z<-16.8){s.dead=true;s.moving=false}}
  for(let i=0;i<stones.length;i++)for(let j=i+1;j<stones.length;j++){
@@ -662,7 +691,7 @@ function physics(dt){let any=false;
    a.x-=nx*overlap;a.z-=nz*overlap;b.x+=nx*overlap;b.z+=nz*overlap;
    const p=(a.vx-b.vx)*nx+(a.vz-b.vz)*nz;
    if(p>0){a.vx-=p*nx;a.vz-=p*nz;b.vx+=p*nx;b.vz+=p*nz;a.moving=b.moving=true;
-    if((a===active&&a.team===0&&b.team===1)||(b===active&&b.team===0&&a.team===1))unlock('💥 Takeout');
+    if((a===active&&a.team===0&&b.team===1)||(b===active&&b.team===0&&a.team===1))unlock('💥 Takeout');rings.push({x:(a.x+b.x)/2,z:(a.z+b.z)/2,t:0});pop('TAKEOUT!');
     for(let k=0;k<8;k++)spray.push({x:(a.x+b.x)/2,y:.12,z:(a.z+b.z)/2,vx:(Math.random()-.5)*1.6,vy:Math.random()*1.4,vz:(Math.random()-.5)*1.6,life:.45})}}}
  return any}
 function endThrow(){
@@ -670,7 +699,8 @@ function endThrow(){
  if(active&&active.team===0&&trail.some(t=>t[2]))unlock('🧹 Sweep Carry');
  if(active&&!active.dead&&active.z<HOG_Z&&Math.abs(active.x)<SHEET_W){
   active.dead=true;setMsg('Hogged! Stone never crossed the hog line — removed.')}
- active=null;sweeping=false;
+ active=null;sweeping=false;sweepCombo=0;$('sweepbar').style.display='none';
+ if(active&&active.team===0){replayPath=lastPath.slice();$('replaychip').style.display='block'}
  if(thrown[0]>=PER&&thrown[1]>=PER)return scoreEnd();
  turn=1-turn;phase='aim';aiTimer=1.1;updateHUD();
  if(turn===0)setMsg('Your stone — aim, Q/E curl, hold SPACE for power.')}
@@ -700,19 +730,32 @@ function scoreEnd(){const live=stones.filter(s=>!s.dead&&distHouse(s)<=1.83+.145
 function dynGeo(){const g=new Geo();
  for(const c of cracks)for(let i=1;i<c.pts.length;i++){ /* jagged crack lines */
   const[a,b]=[c.pts[i-1],c.pts[i]];
-  g.quad([a[0]+.028,.016,a[1]],[a[0]-.028,.016,a[1]],[b[0]-.028,.016,b[1]],[b[0]+.028,.016,b[1]],[.08,.26,.5]);
+  g.quad([a[0]+.012,.016,a[1]],[a[0]-.012,.016,a[1]],[b[0]-.012,.016,b[1]],[b[0]+.012,.016,b[1]],[.55,.72,.9]);
   if(i%3===0){const bx=a[0]+Math.sin(i*4.1+c.z)*.45,bz=a[1]+.42;
-  g.quad([a[0]+.016,.016,a[1]],[a[0]-.016,.016,a[1]],[bx-.016,.016,bz],[bx+.016,.016,bz],[.16,.4,.66])}}
+  g.quad([a[0]+.007,.016,a[1]],[a[0]-.007,.016,a[1]],[bx-.007,.016,bz],[bx+.007,.016,bz],[.65,.8,.95])}}
  for(let i=1;i<trail.length;i++){const[a,b]=[trail[i-1],trail[i]],w=b[2]?.26:.15;
   const col=b[2]?[.99,1,1]:[.92,.96,1];
   g.quad([a[0]+w,.012,a[1]],[a[0]-w,.012,a[1]],[b[0]-w,.012,b[1]],[b[0]+w,.012,b[1]],col)}
  for(const p of spray)g.sphere(p.x,p.y,p.z,.026,[.96,.98,1],6);
+ for(const r of rings){const rad=.3+r.t*1.6;
+  for(let i=0;i<24;i++){const a=i/24*6.283,b=(i+1)/24*6.283;
+   g.quad([r.x+Math.cos(a)*rad,.04,r.z+Math.sin(a)*rad],[r.x+Math.cos(a)*(rad+.06),.04,r.z+Math.sin(a)*(rad+.06)],
+          [r.x+Math.cos(b)*(rad+.06),.04,r.z+Math.sin(b)*(rad+.06)],[r.x+Math.cos(b)*rad,.04,r.z+Math.sin(b)*rad],[1,.9,.5])}}
+ if(replayGhost){const d=new Geo();d.lathe([[.001,.02],[.3,.02],[.34,.09],[.001,.17]],[.5,.95,1],32,1,replayGhost[0],replayGhost[1]);g.v.push(...d.v)}
  if(phase==='aim'&&turn===0&&!demo){
-  let x=0,z=-15.4,vx=aimX*1.15,vz=6.4;
-  for(let i=0;i<46;i++){const dt=.14;vx+=curl*dt*.16;const sp=Math.hypot(vx,vz),ns=Math.max(0,sp-.46*dt);
-   vx*=ns/sp;vz*=ns/sp;x+=vx*dt;z+=vz*dt;
-   if(i%2===0){const d=new Geo();d.floor(x,.02,z,.15,.15,[1,.82,.28]);g.v.push(...d.v)}
-   if(vz<.2)break}}
+  const pwr=drag?drag.power:Math.max(.35,power||.62);
+  let x=0,z=-15.4;const sp0=4.6+pwr*4.4;let vx=aimX*sp0*.16,vz=sp0;
+  for(let i=0;i<220;i++){const dt=.07,sp=Math.hypot(vx,vz);if(sp<.1)break;
+   let fric=.46;for(const c of cracks){const dd=Math.hypot(x-c.x,z-c.z);if(dd<c.r)fric+=.55*(1-dd/c.r)}
+   vx+=windNow*dt*.34*(1.25-Math.min(1,sp/4));vx+=curl*dt*.16*Math.min(1,sp/3);
+   const ns=Math.max(0,sp-fric*dt);vx*=ns/sp;vz*=ns/sp;x+=vx*dt;z+=vz*dt;
+   if(i%2===0){const fade=1-i/220;g.sphere(x,.09,z,.075+.05*fade,[1.6,1.05,.25],10)}
+   if(z>BACK_Z)break}
+  /* ghost stone at predicted rest + proximity ring to button */
+  const gh=new Geo();gh.lathe([[.001,.02],[.3,.02],[.34,.09],[.3,.16],[.001,.18]],[1,.8,.3],36,1,x,z);g.v.push(...gh.v);
+  for(let i=0;i<28;i++){const a=i/28*6.283,b=(i+1)/28*6.283,r=.48;
+   g.quad([x+Math.cos(a)*r,.03,z+Math.sin(a)*r],[x+Math.cos(a)*(r+.07),.03,z+Math.sin(a)*(r+.07)],
+          [x+Math.cos(b)*(r+.07),.03,z+Math.sin(b)*(r+.07)],[x+Math.cos(b)*r,.03,z+Math.sin(b)*r],[1,.85,.35])}}
  return g.build()}
 function peopleList(){ /* [team,pose,x,z,ry,sweepPhase] */
  const L=[];
@@ -736,11 +779,16 @@ function render(){time+=1/60;
  let eye,tgt;const focus=active&&phase==='slide'?active:null;
  if(demo==='house'||phase==='between'||phase==='over'){eye=[3.4,6.4,HOUSE_Z-6.2];tgt=[0,.1,HOUSE_Z+.5]}
  else if(focus&&camMode===0){eye=[focus.x*.5+2.2,6.8,focus.z-8.6];tgt=[focus.x*.8,.1,focus.z+3.4]}
- else if(phase==='aim'){eye=[aimX*1.2+1.6,5.6,-21.8];tgt=[aimX*2,0,-2]}
- else{eye=[8.5,12.5,-11];tgt=[0,0,2]}
- if(demo==='hero'){eye=[3.1,6.0,HOUSE_Z-7.4];tgt=[-.2,0,HOUSE_Z+1.0]}
+ else if(phase==='aim'){eye=[aimX*1.2+2.4,4.4,-20.5];tgt=[aimX*2,0,1]}
+ else if(camMode===2){eye=[-9.5,4.2,4];tgt=[0,.2,6]}else{eye=[8.5,12.5,-11];tgt=[0,0,2]}
+ if(demo==='hero'){eye=[3.6,4.6,HOUSE_Z-8.2];tgt=[-.2,0,HOUSE_Z+1.2]}
  if(demo==='sweep'){eye=[3.3,3.4,focus?focus.z-5.2:-4];tgt=[focus?focus.x:0,.2,focus?focus.z+1.8:6]}
  if(demo==='final'){eye=[2.2,9.4,HOUSE_Z-9.6];tgt=[0,0,HOUSE_Z+1.4]}
+ if(!demo){eye=[tgt[0]+(eye[0]-tgt[0])*zoom,eye[1]*zoom,tgt[2]+(eye[2]-tgt[2])*zoom];
+  if(orbit){const dx=eye[0]-tgt[0],dz=eye[2]-tgt[2],c=Math.cos(orbit),sn=Math.sin(orbit);
+   eye=[tgt[0]+dx*c-dz*sn,eye[1],tgt[2]+dx*sn+dz*c]}
+  if(camEye){eye=eye.map((v,i)=>camEye[i]+(v-camEye[i])*.07);tgt=tgt.map((v,i)=>camTgt[i]+(v-camTgt[i])*.09)}
+  camEye=eye;camTgt=tgt}
  CAM=eye;VP=mul(persp(1.0,cv.width/cv.height,.1,160),look(eye,tgt,[0,1,0]));
  const people=peopleList();
  draw(arena.solid,ident(),{gloss:18});
@@ -758,7 +806,7 @@ function render(){time+=1/60;
  gl.depthMask(false);
  draw(iceGeo,ident(),{tex:iceTex,gloss:120,alpha:.86,noDepthWrite:true});
  gl.depthMask(true);
- const dyn=dynGeo();draw(dyn,ident(),{gloss:90,alpha:.82,noDepthWrite:true});
+ const dyn=dynGeo();draw(dyn,ident(),{gloss:90,alpha:.95,emis:.35,noDepthWrite:true});
  /* soft contact shadows */
  for(const s of stones){if(s.dead)continue;
   draw(shadowGeo,trans(s.x+.09,.015,s.z+.11),{tex:shadowTex,texAlpha:1,alpha:.9,noDepthWrite:true,gloss:2})}
@@ -784,7 +832,12 @@ function render(){time+=1/60;
   const m=mul(trans(s*6.5,11.2,z),rotY(Math.atan2(CAM[0]-s*6.5,CAM[2]-z)));
   draw(glowGeo,mul(m,scaleM(5.2,2.2,1)),{tex:glowTex,texAlpha:1,alpha:.55,add:true,noDepthWrite:true,gloss:2,fog:0})}}
  if((time*60|0)%30===0&&!demo)updateModes();
- $('powerfill').style.width=(power*100)+'%';
+ $('powerfill').style.width=((drag?drag.power:power)*100)+'%';
+ $('spinhandle').style.transform=`rotate(${curl*70+time*20*curl}deg)`;
+ if(phase==='slide'&&active&&active.team===0&&!demo){$('sweepbar').style.display='block';
+  const ph=(time*1.15)%1;$('sweepneedle').style.left=(ph*100)+'%';
+  $('combo').textContent=sweepCombo?'🔥 x'+sweepCombo:''}
+ if(popTimer>0){popTimer-=1/60;if(popTimer<=0)$('pop').style.opacity=0}
  $('curlfill').style.width=(Math.abs(curl)*50)+'%';
  $('curlfill').style.transform=`translateX(${curl*95}%)`;
  requestAnimationFrame(tick)}
@@ -796,6 +849,7 @@ function tick(now){const dt=Math.min(.033,(now-last)/1000);last=now;
   else if(phase==='between'){msgTimer-=dt;if(msgTimer<=0)startEnd()}
   if(charging)power=Math.min(1,power+dt*.85);
  }
+ sweepBoost=Math.max(0,sweepBoost-dt);for(const r of rings)r.t+=dt*1.6;rings=rings.filter(r=>r.t<1);
  for(const p of spray){p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.vy-=3.2*dt;p.life-=dt}
  spray=spray.filter(p=>p.life>0&&p.y>0);
  render()}
@@ -803,7 +857,7 @@ function tick(now){const dt=Math.min(.033,(now-last)/1000);last=now;
 const keys={};
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;
  if(e.key===' '){e.preventDefault();if(phase==='aim'&&turn===0&&!charging){charging=true;power=0}}
- if(e.key.toLowerCase()==='c')camMode=1-camMode;
+ if(e.key.toLowerCase()==='c'){camMode=(camMode+1)%3;setMsg('Camera: '+['follow','overhead','broadcast'][camMode])}
  if(e.key.toLowerCase()==='t')showLadder($('ladder').style.display!=='flex');
  if(e.key.toLowerCase()==='n'){$('banner').style.display='none';startChallenge(challengeIdx+1)}
  if(e.key.toLowerCase()==='v'){venueIdx=(venueIdx+1)%3;layoutCracks();updateModes();
@@ -817,7 +871,32 @@ addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;
  if(e.key===' '&&charging){charging=false;
   if(phase==='aim'&&turn===0){throwStone(0,aimX,Math.max(.18,power),curl);
    setMsg('Delivered! Hold S to sweep it farther and straighter!')}power=0}});
-addEventListener('mousemove',e=>{if(phase==='aim'&&turn===0)aimX=(e.clientX/innerWidth-.5)*2});
+function sweepTap(){if(phase!=='slide'||!active||active.team!==0)return;
+ const ph=(time*1.15)%1,d=Math.abs(ph-.5);
+ if(d<.055){sweepCombo++;sweepBoost=1.1;sweeping=true;pop(sweepCombo>2?'PERFECT x'+sweepCombo+'!':'PERFECT SWEEP!')}
+ else if(d<.13){sweepCombo=Math.max(1,sweepCombo);sweepBoost=.55;sweeping=true;pop('GOOD SWEEP')}
+ else{sweepCombo=0;pop('TOO '+(ph<.5?'EARLY':'LATE'))}
+ setTimeout(()=>sweeping=!!keys['s'],650)}
+addEventListener('pointerdown',e=>{
+ if(e.target.id==='coach'){coachStep++;coach();return}
+ if(phase==='slide'&&active&&active.team===0){sweepTap();return}
+ if(phase==='aim'&&turn===0&&!demo)drag={x0:e.clientX,y0:e.clientY,power:.3,orbiting:e.clientX>innerWidth*.78}});
+addEventListener('pointermove',e=>{
+ if(drag&&drag.orbiting){orbit=(e.clientX-drag.x0)*.006;return}
+ if(drag){const dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;
+  aimX=Math.max(-1,Math.min(1,dx/260));drag.power=Math.max(.15,Math.min(1,dy/300+.25));power=drag.power}
+ else if(phase==='aim'&&turn===0)aimX=(e.clientX/innerWidth-.5)*2});
+addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;
+ if(d.orbiting)return;
+ if(phase==='aim'&&turn===0){throwStone(0,aimX,Math.max(.18,d.power),curl);
+  if(coachStep<2){coachStep=2;coach()}
+  setMsg('Delivered! Tap S in the green to sweep — combo carries it farther!')}power=0});
+addEventListener('wheel',e=>{if(e.shiftKey||phase!=='aim')zoom=Math.max(.55,Math.min(1.7,zoom+e.deltaY*.001));
+ else curl=Math.max(-1,Math.min(1,curl-Math.sign(e.deltaY)*.12))},{passive:true});
+addEventListener('keydown',e=>{if(e.key.toLowerCase()==='s'&&!e.repeat)sweepTap();
+ if(e.key.toLowerCase()==='p'&&replayPath.length){let i=0;const iv=setInterval(()=>{
+   if(i>=replayPath.length){replayGhost=null;clearInterval(iv);return}
+   replayGhost=replayPath[i];i+=3},30);setMsg('↺ Replaying your last stone…')}});
 setInterval(()=>{sweeping=!!keys['s']},50);
 $('again').onclick=()=>{$('banner').style.display='none';newMatch()};
 /* ---- demo staging for screenshots (real game state, frozen mid-action) ---- */
@@ -837,7 +916,12 @@ function stageDemo(mode){demo=mode;score=[4,3];endNo=3;hammer=0;endScores=[[2,0]
    'End 3 · You hold the hammer 🔨 — sweep! Hold S to carry it to the button!');
  }updateHUD()}
 const demoParam=new URLSearchParams(location.search).get('demo');
-newMatch();if(demoParam)stageDemo(demoParam);
+newMatch();if(demoParam)stageDemo(demoParam);if(!demoParam||demoParam==='aim')coach();
+if(demoParam==='aim'){demo=null;phase='aim';turn=0;aimX=.28;curl=.65;drag={power:.68};
+ stones=stones.slice(0,7);active=null;coachStep=0;coach();
+ setMsg('Drag back & release — golden ghost = predicted rest (curl + wind + cracks simulated)')}
+if(demoParam==='sweep'){$('sweepbar').style.display='block';sweepCombo=3;
+ $('combo').textContent='🔥 x3 PERFECT';$('sweepneedle').style.left='50%'}
 requestAnimationFrame(tick);
 </script>
 </body></html>
