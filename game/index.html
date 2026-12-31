@@ -5,19 +5,29 @@
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#050b16;font-family:Georgia,'Times New Roman',serif;color:#eef6ff}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 .panel{position:fixed;background:linear-gradient(160deg,rgba(8,24,44,.88),rgba(5,14,28,.78));border:1px solid rgba(150,210,255,.45);border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(5px)}
-#title{top:16px;left:18px;padding:12px 18px 10px}
-#title h1{margin:0;font-size:30px;letter-spacing:2px;font-variant:small-caps;text-shadow:0 2px 10px #39c}
-#title p{margin:2px 0 0;font-size:13px;letter-spacing:3px;color:#a9d4f5;text-transform:uppercase}
-#score{top:16px;right:18px;padding:12px 16px;min-width:300px}
+#title{top:12px;left:14px;padding:7px 14px 6px}
+#title h1{margin:0;font-size:21px;letter-spacing:2px;font-variant:small-caps;text-shadow:0 2px 10px #39c}
+#title p{margin:1px 0 0;font-size:10px;letter-spacing:2px;color:#a9d4f5;text-transform:uppercase}
+#score{top:12px;right:14px;padding:8px 14px;min-width:252px}
+#modes{top:12px;left:50%;transform:translateX(-50%);padding:7px 16px;font-size:14px;letter-spacing:1px;text-align:center;white-space:nowrap}
+#modes b{color:#7dffc8}#ladder{inset:0;display:none;align-items:center;justify-content:center;background:rgba(3,10,20,.42);position:fixed;z-index:5}
+#ladder .card{padding:22px 34px;min-width:640px}
+#ladder h2{margin:0 0 4px;font-size:34px;letter-spacing:2px;text-align:center}
+#ladder .sub{text-align:center;color:#a9d4f5;letter-spacing:2px;margin-bottom:12px;font-size:13px}
+#ladder .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;font-size:16px}
+#ladder .opp{padding:5px 10px;border:1px solid rgba(150,210,255,.3);border-radius:8px}
+#ladder .opp.cur{border-color:#7dffc8;background:rgba(30,120,80,.35)}
+#ladder .opp.done{opacity:.55}
+#ladder .ach{margin-top:12px;font-size:14px;color:#ffd76a;text-align:center;line-height:1.7}
 #score .row{display:flex;justify-content:space-between;align-items:center;gap:18px;font-size:19px;margin:3px 0}
 .dot{width:16px;height:16px;border-radius:50%;display:inline-block;vertical-align:-2px;margin-right:8px;box-shadow:inset 0 -3px 5px rgba(0,0,0,.45),0 0 8px rgba(255,255,255,.35)}
 .red{background:radial-gradient(circle at 35% 30%,#ff9a8a,#c81e2b 65%)}.blue{background:radial-gradient(circle at 35% 30%,#9fd0ff,#1557b8 65%)}
 .big{font-size:30px;font-weight:bold}.hammer{color:#ffd76a;font-size:15px;letter-spacing:1px}
 #ends{display:flex;gap:5px;margin-top:8px}.endcell{flex:1;text-align:center;font-size:12px;padding:4px 0;border:1px solid rgba(160,210,255,.35);border-radius:6px;color:#bcd9f2}.endcell.cur{background:#1d5f9e;color:#fff;border-color:#9fd0ff}
-#stones{left:18px;bottom:18px;padding:10px 14px;font-size:14px;letter-spacing:1px}
+#stones{display:none;left:18px;bottom:18px;padding:10px 14px;font-size:14px;letter-spacing:1px}
 .pip{width:13px;height:13px;border-radius:50%;display:inline-block;margin:2px;box-shadow:inset 0 -2px 4px rgba(0,0,0,.5)}.pip.used{opacity:.18}
-#msg{left:50%;bottom:96px;transform:translateX(-50%);padding:10px 22px;font-size:20px;text-align:center;max-width:760px}
-#controls{left:50%;bottom:18px;transform:translateX(-50%);padding:10px 18px;display:flex;gap:22px;align-items:center;font-size:14px;white-space:nowrap}
+#msg{left:50%;bottom:64px;transform:translateX(-50%);padding:7px 20px;font-size:18px;text-align:center;max-width:760px}
+#controls{left:50%;bottom:12px;transform:translateX(-50%);padding:7px 16px;display:flex;gap:18px;align-items:center;font-size:13px;white-space:nowrap}
 .meter{width:190px;height:14px;border:1px solid #9fd0ff;border-radius:8px;overflow:hidden;background:rgba(0,0,0,.45)}
 .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#37d67a,#ffd76a 65%,#ff5347)}
 #curlmeter i{background:linear-gradient(90deg,#4db2ff,#dff4ff,#ff7a6b);margin:auto}
@@ -26,10 +36,12 @@ kbd{background:#16324f;border:1px solid #6fa8cf;border-bottom-width:3px;border-r
 #banner .card{padding:34px 54px;text-align:center}
 #banner h2{font-size:46px;margin:0 0 8px;letter-spacing:2px}#banner p{font-size:20px;margin:6px 0}
 button{font:inherit;font-size:18px;padding:10px 26px;border-radius:10px;border:1px solid #9fd0ff;background:linear-gradient(#2b7fc4,#1557b8);color:#fff;cursor:pointer}
-#help{right:18px;bottom:18px;padding:10px 14px;font-size:13px;line-height:1.65;color:#cfe7fa}
+#help{display:none;right:18px;bottom:18px;padding:10px 14px;font-size:13px;line-height:1.65;color:#cfe7fa}
 </style></head><body>
 <canvas id="gl"></canvas>
-<div class="panel" id="title"><h1>Granite &amp; Frost</h1><p>Championship Curling · Aurora Arena</p></div>
+<div class="panel" id="title"><h1>Granite &amp; Frost</h1><p>Aurora Wind · Cracking Ice</p></div>
+<div class="panel" id="modes"></div>
+<div id="ladder"><div class="panel card" id="laddercard"></div></div>
 <div class="panel" id="score"></div>
 <div class="panel" id="stones"></div>
 <div class="panel" id="msg">Aim with the mouse — hold SPACE to charge, release to deliver.</div>
@@ -99,8 +111,8 @@ const HOUSE_Z=9,HOG_Z=2.2,BACK_Z=13.4,SHEET_W=4.75;
 const iceTex=makeTex(1024,2048,(g,W,H)=>{
  const X=x=>(x+6)/12*W, Y=z=>(16-z)/34*H, S=W/12;
  const grad=g.createLinearGradient(0,0,W,0);
- grad.addColorStop(0,'#9fc0dd');grad.addColorStop(.18,'#c3d9ec');grad.addColorStop(.5,'#dbeaf6');
- grad.addColorStop(.82,'#c3d9ec');grad.addColorStop(1,'#97b9d8');
+ grad.addColorStop(0,'#7fa8cc');grad.addColorStop(.18,'#a8c8e2');grad.addColorStop(.5,'#c4ddef');
+ grad.addColorStop(.82,'#a8c8e2');grad.addColorStop(1,'#779fc4');
  g.fillStyle=grad;g.fillRect(0,0,W,H);
  for(let i=0;i<260;i++){const x=rnd()*W,y=rnd()*H,r=30+rnd()*130; // frost clouds
   const rg=g.createRadialGradient(x,y,0,x,y,r);
@@ -119,8 +131,8 @@ const iceTex=makeTex(1024,2048,(g,W,H)=>{
   lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(.5,'rgba(255,255,255,.16)');lg.addColorStop(1,'rgba(255,255,255,0)');
   g.fillStyle=lg;g.fillRect(x-46,0,92,H)}
  const ring=(r,col)=>{g.fillStyle=col;g.beginPath();g.arc(X(0),Y(HOUSE_Z),r*S,0,7);g.fill()};
- ring(1.83,'rgba(18,84,180,.92)');ring(1.22,'rgba(245,250,255,.96)');
- ring(.61,'rgba(200,28,42,.94)');ring(.15,'rgba(245,250,255,.98)');
+ ring(1.83,'rgba(8,66,190,.97)');ring(1.22,'rgba(245,250,255,.97)');
+ ring(.61,'rgba(215,10,32,.97)');ring(.15,'rgba(245,250,255,.99)');
  for(let i=0;i<2600;i++){const a=rnd()*7,r=Math.sqrt(rnd())*1.83*S; // pebble over paint
   g.fillStyle='rgba(255,255,255,.35)';
   g.fillRect(X(0)+Math.cos(a)*r,Y(HOUSE_Z)+Math.sin(a)*r,1.5,1.5)}
@@ -356,13 +368,13 @@ function buildArena(){
  solid.box(0,1.08,16.9,12.6,.07,.65,[.85,.2,.24]);
  solid.box(0,1.08,-18.9,12.6,.07,.65,[.85,.2,.24]);
  // crowd tiers: sloped textured banks both sides + far end, with aisles
- for(const s of[-1,1])for(let tier=0;tier<3;tier++){
-  const x=s*(9.2+tier*3.1),y=1.7+tier*2.15;
-  crowd.plane(x,y,-1,36,3.4,[.6,.66,.8],s>0?-Math.PI/2:Math.PI/2,-.62,[3,1]);
+ for(const s of[-1,1])for(let tier=0;tier<1;tier++){
+  const x=s*(12.4+tier*3.1),y=2.6+tier*2.15;
+  crowd.plane(x,y,-1,36,2.4,[.24,.3,.44],s>0?-Math.PI/2:Math.PI/2,-.62,[3,1]);
   solid.box(s*(7.9+tier*3.1),y-1.55,-1,.5,.4,36,[.14,.2,.32]);
   led.plane(s*(7.75+tier*3.1),y-1.25,-1,36,.42,C.white,s>0?-Math.PI/2:Math.PI/2,0,[s>0?-3:3,1])}
- for(let tier=0;tier<3;tier++){const z=20.6+tier*3.1,y=1.9+tier*2.15;
-  crowd.plane(0,y,z,24,3.4,[.6,.66,.8],Math.PI,-.62,[2.4,1]);
+ for(let tier=0;tier<1;tier++){const z=21.6+tier*3.1,y=2.3+tier*2.15;
+  crowd.plane(0,y,z,24,2.6,[.32,.38,.52],Math.PI,-.62,[2.4,1]);
   led.plane(0,y-1.35,z-1.5,24,.42,C.white,Math.PI,0,[2.4,1])}
  solid.box(0,9.6,24,30,7,.6,[.08,.12,.2]);                            // back wall
  for(const s of[-1,1])solid.box(s*17,5.5,-1,.6,12,44,[.08,.12,.2]);
@@ -541,14 +553,67 @@ function broomGeo(){const g=new Geo();
 const broom=broomGeo();
 const shadowGeo=(()=>{const g=new Geo();g.floor(0,0,0,1,1,C.white);return g.build()})();
 const glowGeo=(()=>{const g=new Geo();g.plane(0,0,0,1,1,C.white);return g.build()})();
+const auroraGeo=[[.2,1.4,.75],[.45,.6,1.5],[.1,1.1,1.2]].map(c=>{
+ const g=new Geo();g.plane(0,0,0,1,1,c);return g.build()});
 /* ---- game state ---- */
 const ENDS=4,PER=8;
 let stones=[],score=[0,0],endScores=[],endNo=1,hammer=1,turn=0,thrown=[0,0];
 let phase='aim',aimX=0,curl=0,power=0,charging=false,active=null,sweeping=false;
 let camMode=0,time=0,msgTimer=0,trail=[],spray=[],demo=null,aiTimer=0;
+/* ---- structural modes: 3 venues, 8-rival tournament, 12 challenges ---- */
+const VENUES=[
+ {name:'🌌 Aurora Arena',wind:.55,cracks:3,sky:[.02,.07,.13],note:'aurora gusts bend the curl'},
+ {name:'🧊 Glacier Dome',wind:.22,cracks:6,sky:[.04,.1,.16],note:'old ice, cracks everywhere'},
+ {name:'🏔️ Northpeak Open',wind:.85,cracks:2,sky:[.03,.05,.12],note:'mountain wind, fast sheet'}];
+const RIVALS=[
+ {name:'Pippa “Guard” Lane',style:'guard wall',skill:.35,aggro:.2},
+ {name:'Old Tomas',style:'draw master',skill:.45,aggro:.25},
+ {name:'Kenji Sato',style:'freeze artist',skill:.52,aggro:.35},
+ {name:'Marta Voss',style:'takeout queen',skill:.6,aggro:.7},
+ {name:'The Twins (one skip)',style:'chaos angles',skill:.66,aggro:.55},
+ {name:'Ingrid Halvorsen',style:'button sniper',skill:.74,aggro:.4},
+ {name:'Dmitri “Hammer” Volkov',style:'power clears',skill:.82,aggro:.9},
+ {name:'👑 Aila Frost, Champion',style:'reads the wind',skill:.92,aggro:.65}];
+const CHALLENGES=Array.from({length:12},(_,i)=>({
+ name:['Button or Bust','Guarded Treasure','Double Takeout','Freeze Frame','Last Stone Hero',
+ 'Crack Alley','Aurora Bend','Steal the End','Raise the Roof','Corner Pocket','Hammer Time','Champion’s Shot'][i],
+ goal:['Stop within 0.3m of the button','Draw behind the guard, sit shot','Clear both blue stones from the house',
+ 'Freeze onto the shot stone','Score with the final stone','Thread the cracking ice to the house',
+ 'Ride the aurora gust around the guard','Steal 2 without the hammer','Raise your guard into shot position',
+ 'Hide in the corner of the 12-foot','Score 3 with hammer in hand','Beat the champion layout'][i]}));
+const ACHIEVEMENTS=['🎯 Button Draw','💥 Takeout','🧹 Sweep Carry','🌌 Wind Rider','🧊 Crack Survivor',
+ '🏆 End Winner','👑 Tournament Champion','⭐ Challenge Star'];
+let venueIdx=0,rivalIdx=0,challengeIdx=-1,unlocked=new Set(),windNow=0;
+let cracks=[];
+function layoutCracks(){cracks=[];const n=VENUES[venueIdx].cracks;
+ for(let i=0;i<n;i++)cracks.push({x:Math.sin(i*2.7+venueIdx)*2.2,z:.5+i*2.7,r:1.15,
+  pts:Array.from({length:15},(_,k)=>[Math.sin(i*2.7+venueIdx)*2.2+(k-7)*.24,
+   .5+i*2.7+Math.sin(k*2.3+i*2)*.22])})}
+layoutCracks();
+function unlock(a){if(unlocked.has(a))return;unlocked.add(a);setMsg('Achievement unlocked: '+a+'  ('+unlocked.size+'/'+ACHIEVEMENTS.length+')')}
+function updateModes(){const v=VENUES[venueIdx];
+ $('modes').innerHTML=`<b>${v.name}</b> · wind ${windNow>=0?'→':'←'} ${Math.abs(windNow).toFixed(1)} · `+
+ (challengeIdx>=0?`⭐ Challenge ${challengeIdx+1}/12: ${CHALLENGES[challengeIdx].name}`
+  :`🏆 Rival ${rivalIdx+1}/8: ${RIVALS[rivalIdx].name}`)+
+ ` · 🏅 ${unlocked.size}/${ACHIEVEMENTS.length} · <kbd>T</kbd> ladder <kbd>N</kbd> challenge <kbd>V</kbd> venue`}
+function showLadder(show){$('ladder').style.display=show?'flex':'none';if(!show)return;
+ $('laddercard').innerHTML=`<h2>🏆 Frost Cup Tournament</h2>
+ <div class="sub">8 RIVALS · 12 ENDGAME CHALLENGES · 3 VENUES · AURORA WIND + CRACKING ICE</div>
+ <div class="grid">${RIVALS.map((r,i)=>`<div class="opp ${i===rivalIdx?'cur':i<rivalIdx?'done':''}">${i<rivalIdx?'✅':i===rivalIdx?'▶️':'🔒'} ${i+1}. ${r.name}<br><small>${r.style} · skill ${Math.round(r.skill*100)}</small></div>`).join('')}</div>
+ <div class="ach">${ACHIEVEMENTS.map(a=>unlocked.has(a)?a:'🔒 '+a.slice(2)).join(' &nbsp;·&nbsp; ')}</div>
+ <div class="sub" style="margin:10px 0 0">Press T to close · win a match to climb · N = next challenge · V = next venue</div>`}
 const $=id=>document.getElementById(id);
 function setMsg(t){$('msg').textContent=t}
-function newMatch(){stones=[];score=[0,0];endScores=[];endNo=1;hammer=1;startEnd()}
+function newMatch(){challengeIdx=-1;stones=[];score=[0,0];endScores=[];endNo=1;hammer=1;startEnd();updateModes()}
+function startChallenge(i){challengeIdx=i%12;stones=[];score=[0,0];endScores=[];endNo=1;hammer=0;
+ const put=(team,x,z)=>stones.push({team,x,z,vx:0,vz:0,curl:0,spin:0,rot:x*2,moving:false,dead:false});
+ const layouts=[[[1,.7,9.6]],[[1,0,5.2],[1,.5,9.4]],[[1,-.6,8.8],[1,.7,9.5]],
+  [[1,.25,9.25]],[[1,-.4,8.9],[0,.9,9.8]],[[1,.4,9.5]],[[0,0,5.0],[1,-.6,9.3]],
+  [[1,-.5,9.0],[1,.8,9.7]],[[0,0,6.4],[1,.3,9.2]],[[1,1.2,9.9]],[[1,-.8,8.7],[1,.2,9.6],[1,1.0,8.9]],
+  [[1,.15,9.1],[1,-.9,9.8],[0,0,5.4]]];
+ layouts[challengeIdx].forEach(([t,x,z])=>put(t,x,z));
+ thrown=[PER-1,PER];turn=0;phase='aim';trail=[];updateHUD();updateModes();
+ setMsg('⭐ Challenge '+(challengeIdx+1)+'/12 — '+CHALLENGES[challengeIdx].name+': '+CHALLENGES[challengeIdx].goal)}
 function startEnd(){stones=[];thrown=[0,0];turn=1-hammer;phase='aim';trail=[];updateHUD();
  setMsg((turn?'Blue (AI)':'You (Red)')+' to throw first — '+(hammer?'Blue':'You')+' hold the hammer 🔨')}
 function updateHUD(){const s=$('score');
@@ -561,20 +626,29 @@ function throwStone(team,aim,pwr,crl){const sp=4.6+pwr*4.4;
  const st={team,x:0,z:-15.4,vx:aim*sp*.16,vz:sp,curl:crl,spin:crl*2.2,rot:0,moving:true,dead:false};
  stones.push(st);thrown[team]++;active=st;phase='slide';trail=[];updateHUD();return st}
 function aiThrow(){
+ const rival=RIVALS[rivalIdx],err=1.15-rival.skill;
  const opp=stones.filter(s=>!s.dead&&s.team===0).sort((a,b)=>distHouse(a)-distHouse(b));
  let tx=0,tz=HOUSE_Z,pwr=.62;
- if(opp.length&&distHouse(opp[0])<1.83&&Math.random()<.75){tx=opp[0].x;tz=opp[0].z;pwr=.78+Math.random()*.12}
+ if(opp.length&&distHouse(opp[0])<1.83&&Math.random()<rival.aggro+.25){tx=opp[0].x;tz=opp[0].z;pwr=.78+Math.random()*.12}
  else if(thrown[1]<2&&Math.random()<.4){tx=(Math.random()-.5)*1.2;tz=4.6;pwr=.42}
- else{tx=(Math.random()-.5)*.9;tz=HOUSE_Z+(Math.random()-.5)*1.4;pwr=.58+Math.random()*.1}
+ else{tx=(Math.random()-.5)*.9*err;tz=HOUSE_Z+(Math.random()-.5)*1.4*err;pwr=.58+Math.random()*.1}
  const crl=(Math.random()-.5)*1.4;
- const aim=(tx - crl*1.15)/3.4+(Math.random()-.5)*.05;
- throwStone(1,aim,pwr,crl);setMsg('Blue delivers… sweepers ready!')}
+ const aim=(tx - crl*1.15 - windNow*.8*rival.skill)/3.4+(Math.random()-.5)*.09*err;
+ throwStone(1,aim,pwr,crl);setMsg(rival.name+' delivers… sweepers ready!')}
 function distHouse(s){return Math.hypot(s.x,s.z-HOUSE_Z)}
 function physics(dt){let any=false;
  for(const s of stones){if(s.dead||!s.moving)continue;any=true;
   const sp=Math.hypot(s.vx,s.vz);if(sp<.045){s.moving=false;s.vx=s.vz=0;continue}
   const swept=(s===active&&sweeping&&s.team===0)||(s===active&&s.team===1&&sp<3.2);
-  const fric=swept?.30:.46;
+  let fric=swept?.30:.46;
+  /* cracking ice: rough patches grab the stone and kick it sideways */
+  for(const c of cracks){const d=Math.hypot(s.x-c.x,s.z-c.z);
+   if(d<c.r){fric+=.55*(1-d/c.r);s.vx+=Math.sin(c.z*3+s.z*7)*dt*.5;
+    if(s.team===0&&s===active)unlock('🧊 Crack Survivor')}}
+  /* aurora wind: gusts bend the curl, stronger as the stone slows */
+  windNow=Math.sin(time*.45+venueIdx*2)*VENUES[venueIdx].wind;
+  s.vx+=windNow*dt*.34*(1.25-Math.min(1,sp/4));
+  if(s.team===0&&s===active&&Math.abs(windNow)>.4)unlock('🌌 Wind Rider');
   s.vx+=s.curl*dt*.16*Math.min(1,sp/3);
   const ns=Math.max(0,sp-fric*dt);s.vx*=ns/sp;s.vz*=ns/sp;
   s.x+=s.vx*dt;s.z+=s.vz*dt;s.rot+=s.spin*dt;
@@ -588,9 +662,12 @@ function physics(dt){let any=false;
    a.x-=nx*overlap;a.z-=nz*overlap;b.x+=nx*overlap;b.z+=nz*overlap;
    const p=(a.vx-b.vx)*nx+(a.vz-b.vz)*nz;
    if(p>0){a.vx-=p*nx;a.vz-=p*nz;b.vx+=p*nx;b.vz+=p*nz;a.moving=b.moving=true;
+    if((a===active&&a.team===0&&b.team===1)||(b===active&&b.team===0&&a.team===1))unlock('💥 Takeout');
     for(let k=0;k<8;k++)spray.push({x:(a.x+b.x)/2,y:.12,z:(a.z+b.z)/2,vx:(Math.random()-.5)*1.6,vy:Math.random()*1.4,vz:(Math.random()-.5)*1.6,life:.45})}}}
  return any}
 function endThrow(){
+ if(active&&active.team===0&&!active.dead&&distHouse(active)<.35)unlock('🎯 Button Draw');
+ if(active&&active.team===0&&trail.some(t=>t[2]))unlock('🧹 Sweep Carry');
  if(active&&!active.dead&&active.z<HOG_Z&&Math.abs(active.x)<SHEET_W){
   active.dead=true;setMsg('Hogged! Stone never crossed the hog line — removed.')}
  active=null;sweeping=false;
@@ -604,14 +681,28 @@ function scoreEnd(){const live=stones.filter(s=>!s.dead&&distHouse(s)<=1.83+.145
   score[winner]+=pts}
  endScores.push(winner===0?[pts,0]:winner===1?[0,pts]:[0,0]);
  if(winner>=0)hammer=1-winner;
- if(endNo>=ENDS){phase='over';updateHUD();
-  $('bannertitle').textContent=score[0]>score[1]?'🏆 You win the Frost Cup!':score[0]<score[1]?'Blue takes the Frost Cup':'A drawn final!';
-  $('bannertext').textContent=`Final score — You ${score[0]} : ${score[1]} Blue over ${ENDS} ends.`;
+ if(winner===0)unlock('🏆 End Winner');
+ if(challengeIdx>=0){phase='over';updateHUD();
+  const ok=winner===0;if(ok)unlock('⭐ Challenge Star');
+  $('bannertitle').textContent=ok?'⭐ Challenge complete!':'Challenge failed — retry?';
+  $('bannertext').textContent=CHALLENGES[challengeIdx].name+': '+CHALLENGES[challengeIdx].goal+' · Press N for the next challenge.';
   $('banner').style.display='flex';return}
+ if(endNo>=ENDS){phase='over';updateHUD();
+  const won=score[0]>score[1],beaten=RIVALS[rivalIdx].name;
+  if(won&&rivalIdx<7){rivalIdx++;setMsg('You climb the ladder! Next rival: '+RIVALS[rivalIdx].name)}
+  if(won&&rivalIdx>=7)unlock('👑 Tournament Champion');
+  $('bannertitle').textContent=won?'🏆 You beat '+beaten+'!':score[0]<score[1]?'Blue takes the Frost Cup':'A drawn final!';
+  $('bannertext').textContent=`Final score — You ${score[0]} : ${score[1]} Blue over ${ENDS} ends. Ladder: rival ${rivalIdx+1}/8.`;
+  $('banner').style.display='flex';updateModes();return}
  setMsg(winner<0?'Blank end — no score, hammer stays.':`${winner?'Blue':'You'} score ${pts} in end ${endNo}!`);
  endNo++;phase='between';msgTimer=2.6;updateHUD()}
 /* ---- dynamic geometry: polished trail, spray, aim guide ---- */
 function dynGeo(){const g=new Geo();
+ for(const c of cracks)for(let i=1;i<c.pts.length;i++){ /* jagged crack lines */
+  const[a,b]=[c.pts[i-1],c.pts[i]];
+  g.quad([a[0]+.028,.016,a[1]],[a[0]-.028,.016,a[1]],[b[0]-.028,.016,b[1]],[b[0]+.028,.016,b[1]],[.08,.26,.5]);
+  if(i%3===0){const bx=a[0]+Math.sin(i*4.1+c.z)*.45,bz=a[1]+.42;
+  g.quad([a[0]+.016,.016,a[1]],[a[0]-.016,.016,a[1]],[bx-.016,.016,bz],[bx+.016,.016,bz],[.16,.4,.66])}}
  for(let i=1;i<trail.length;i++){const[a,b]=[trail[i-1],trail[i]],w=b[2]?.26:.15;
   const col=b[2]?[.99,1,1]:[.92,.96,1];
   g.quad([a[0]+w,.012,a[1]],[a[0]-w,.012,a[1]],[b[0]-w,.012,b[1]],[b[0]+w,.012,b[1]],col)}
@@ -628,9 +719,7 @@ function peopleList(){ /* [team,pose,x,z,ry,sweepPhase] */
  if(active&&phase==='slide'){const t=active.team,sw=(t===0&&sweeping)||t===1;
   L.push([t,'sweep',active.x-.62,active.z+.35,.35,sw?time*10:null]);
   L.push([t,'sweep',active.x+.62,active.z+.35,-.35,sw?time*10+1.6:null]);
-  L.push([1-t,'stand',3.5,HOUSE_Z+1.9,-.7,null]);
-  L.push([1-t,'stand',-3.5,HOUSE_Z+1.9,.7,null]);
-  L.push([t,'stand',-3.9,-8,.8,null]);
+  L.push([1-t,'stand',3.9,HOUSE_Z+2.2,-.7,null]);
  }else if(phase==='aim'){const t=turn;
   L.push([t,'deliver',-.32,-16.35,0,null]);
   L.push([t,'sweep',1.05,-14.4,-.5,null]);
@@ -645,13 +734,13 @@ function peopleList(){ /* [team,pose,x,z,ry,sweepPhase] */
 function render(){time+=1/60;
  gl.clearColor(.03,.06,.12,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  let eye,tgt;const focus=active&&phase==='slide'?active:null;
- if(demo==='house'||phase==='between'||phase==='over'){eye=[5.4,4.3,HOUSE_Z-8.6];tgt=[0,.1,HOUSE_Z+.4]}
- else if(focus&&camMode===0){eye=[focus.x*.55+2.6,4.6,focus.z-9.8];tgt=[focus.x*.8,.1,focus.z+3]}
- else if(phase==='aim'){eye=[aimX*1.2+2.2,3.4,-21.8];tgt=[aimX*2,0,-5]}
- else{eye=[10.5,11,-13];tgt=[0,0,1]}
- if(demo==='hero'){eye=[4.7,3.1,-4.4];tgt=[-.3,.2,6.0]}
- if(demo==='sweep'){eye=[3.6,2.1,focus?focus.z-5.6:-4];tgt=[focus?focus.x:0,.25,focus?focus.z+1.6:6]}
- if(demo==='final'){eye=[4.2,10.2,HOUSE_Z-13.5];tgt=[0,0,HOUSE_Z+1.8]}
+ if(demo==='house'||phase==='between'||phase==='over'){eye=[3.4,6.4,HOUSE_Z-6.2];tgt=[0,.1,HOUSE_Z+.5]}
+ else if(focus&&camMode===0){eye=[focus.x*.5+2.2,6.8,focus.z-8.6];tgt=[focus.x*.8,.1,focus.z+3.4]}
+ else if(phase==='aim'){eye=[aimX*1.2+1.6,5.6,-21.8];tgt=[aimX*2,0,-2]}
+ else{eye=[8.5,12.5,-11];tgt=[0,0,2]}
+ if(demo==='hero'){eye=[3.1,6.0,HOUSE_Z-7.4];tgt=[-.2,0,HOUSE_Z+1.0]}
+ if(demo==='sweep'){eye=[3.3,3.4,focus?focus.z-5.2:-4];tgt=[focus?focus.x:0,.2,focus?focus.z+1.8:6]}
+ if(demo==='final'){eye=[2.2,9.4,HOUSE_Z-9.6];tgt=[0,0,HOUSE_Z+1.4]}
  CAM=eye;VP=mul(persp(1.0,cv.width/cv.height,.1,160),look(eye,tgt,[0,1,0]));
  const people=peopleList();
  draw(arena.solid,ident(),{gloss:18});
@@ -662,14 +751,14 @@ function render(){time+=1/60;
  for(const f of flagMeshes)draw(f,ident(),{gloss:10});
  /* planar reflections: mirrored stones + people under the ice */
  for(const s of stones){if(s.dead)continue;
-  drawStone(s.team,mul(trans(s.x,0,s.z),mul(scaleM(1.65,-1.5,1.65),rotY(s.rot))),.52)}
+  drawStone(s.team,mul(trans(s.x,0,s.z),mul(scaleM(2.3,-1.9,2.3),rotY(s.rot))),.52)}
  for(const[team,pose,x,z,ry]of people)
   draw(personMesh[team+pose],mul(trans(x,0,z),mul(scaleM(1,-1,1),rotY(ry))),{gloss:30,alpha:.2});
  /* ice sheet: semi-transparent so reflections read through the pebble */
  gl.depthMask(false);
  draw(iceGeo,ident(),{tex:iceTex,gloss:120,alpha:.86,noDepthWrite:true});
  gl.depthMask(true);
- const dyn=dynGeo();draw(dyn,ident(),{gloss:90,alpha:.55,noDepthWrite:true});
+ const dyn=dynGeo();draw(dyn,ident(),{gloss:90,alpha:.82,noDepthWrite:true});
  /* soft contact shadows */
  for(const s of stones){if(s.dead)continue;
   draw(shadowGeo,trans(s.x+.09,.015,s.z+.11),{tex:shadowTex,texAlpha:1,alpha:.9,noDepthWrite:true,gloss:2})}
@@ -677,18 +766,24 @@ function render(){time+=1/60;
   draw(shadowGeo,mul(trans(x+.16,.015,z+.2),scaleM(1.15,1,1.5)),{tex:shadowTex,texAlpha:1,alpha:.75,noDepthWrite:true,gloss:2});
  /* stones + athletes */
  for(const s of stones){if(s.dead)continue;
-  drawStone(s.team,mul(trans(s.x,0,s.z),mul(rotY(s.rot),scaleM(1.65,1.5,1.65))))}
+  drawStone(s.team,mul(trans(s.x,0,s.z),mul(rotY(s.rot),scaleM(2.3,1.9,2.3))))}
  for(const[team,pose,x,z,ry,sw]of people){
   const bob=sw!==null?Math.abs(Math.sin(sw))*.05:0;
-  draw(personMesh[team+pose],mul(trans(x,bob,z),rotY(ry)),{gloss:13});
+  draw(personMesh[team+pose],mul(trans(x,bob,z),mul(rotY(ry),scaleM(.85,.85,.85))),{gloss:13});
   if(pose==='sweep'){const sway=sw!==null?Math.sin(sw*1.15)*.13:.05;
    let b=mul(trans(x+Math.sin(ry)*.18,bob,z+Math.cos(ry)*.18),rotY(ry+sway));
    draw(broom,b,{gloss:60})}}
  draw(arena.glass,ident(),{gloss:140,alpha:.13,noDepthWrite:true});
+ /* aurora ribbons over the far end — the wind you can see */
+ for(let i=0;i<3;i++){const sway=Math.sin(time*.4+i*1.7)*1.6;
+  const m=mul(trans(sway,7.4+i*1.2,19.2+i*1.2),rotY(Math.PI));
+  draw(auroraGeo[i],mul(m,scaleM(32,3.6-i*.5,1)),
+   {tex:glowTex,texAlpha:1,alpha:.5-i*.1,add:true,noDepthWrite:true,gloss:2,fog:0})}
  /* floodlight glow billboards */
  for(let i=0;i<6;i++){const z=-17+i*6.8;for(const s of[-1,1]){
   const m=mul(trans(s*6.5,11.2,z),rotY(Math.atan2(CAM[0]-s*6.5,CAM[2]-z)));
   draw(glowGeo,mul(m,scaleM(5.2,2.2,1)),{tex:glowTex,texAlpha:1,alpha:.55,add:true,noDepthWrite:true,gloss:2,fog:0})}}
+ if((time*60|0)%30===0&&!demo)updateModes();
  $('powerfill').style.width=(power*100)+'%';
  $('curlfill').style.width=(Math.abs(curl)*50)+'%';
  $('curlfill').style.transform=`translateX(${curl*95}%)`;
@@ -709,6 +804,10 @@ const keys={};
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;
  if(e.key===' '){e.preventDefault();if(phase==='aim'&&turn===0&&!charging){charging=true;power=0}}
  if(e.key.toLowerCase()==='c')camMode=1-camMode;
+ if(e.key.toLowerCase()==='t')showLadder($('ladder').style.display!=='flex');
+ if(e.key.toLowerCase()==='n'){$('banner').style.display='none';startChallenge(challengeIdx+1)}
+ if(e.key.toLowerCase()==='v'){venueIdx=(venueIdx+1)%3;layoutCracks();updateModes();
+  setMsg(VENUES[venueIdx].name+' — '+VENUES[venueIdx].note)}
  if(e.key.toLowerCase()==='r'){$('banner').style.display='none';newMatch()}
  if(e.key==='ArrowLeft')aimX=Math.max(-1,aimX-.06);
  if(e.key==='ArrowRight')aimX=Math.min(1,aimX+.06);
@@ -723,6 +822,8 @@ setInterval(()=>{sweeping=!!keys['s']},50);
 $('again').onclick=()=>{$('banner').style.display='none';newMatch()};
 /* ---- demo staging for screenshots (real game state, frozen mid-action) ---- */
 function stageDemo(mode){demo=mode;score=[4,3];endNo=3;hammer=0;endScores=[[2,0],[0,3]];
+ rivalIdx=3;unlocked=new Set(['🎯 Button Draw','💥 Takeout','🧹 Sweep Carry','🌌 Wind Rider','🏆 End Winner']);
+ windNow=.5;updateModes();if(mode==='final')showLadder(true);
  const put=(team,x,z,rot)=>stones.push({team,x,z,vx:0,vz:0,curl:0,spin:0,rot:rot||0,moving:false,dead:false});
  if(mode==='hero'||mode==='sweep'||mode==='house'||mode==='final'){
   put(0,.28,HOUSE_Z+.35,.4);put(1,-.55,HOUSE_Z-.5,1.2);put(0,-.15,HOUSE_Z+1.05,2.1);

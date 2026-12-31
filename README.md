@@ -1,8 +1,11 @@
-# Granite & Frost — TRUE 3D Championship Curling (hand-written WebGL arena, sliding/collision physics, curl, sweeping with brush trail, AI skip, hammer & house scoring)
+# Granite & Frost — TRUE 3D Championship Curling: Aurora Wind Bends the Curl, Cracking Ice Grabs the Stone, 8-Rival Tournament, 12 Endgame Challenges, 3 Venues, 8 Achievements
 
-**4 ends · 8 stones a side per end · real curl & sweeping physics · hog-line rule ·
-hammer, guards, takeouts and draws vs an AI skip · a packed 3D arena** — deliver
-the granite, call the sweep, and steal the end on the last stone.
+**Aurora gusts bend your curl · cracking-ice patches grab and kick stones ·
+8-rival tournament ladder (guard wall → champion) · 12 endgame challenges ·
+3 venues (Aurora Arena / Glacier Dome / Northpeak Open) · 8 achievements ·
+4 ends · 8 stones a side · real curl & sweeping physics · hog-line rule ·
+hammer, guards, takeouts and draws** — read the wind, thread the cracks,
+and steal the end on the last stone.
 
 [![make.fun · best-curling-game-20261228-2125](https://make.fun/badge/best-curling-game-20261228-2125.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
 [![rank](https://make.fun/badge/best-curling-game-20261228-2125/Frank219wan/curling-game/rank.svg)](https://make.fun/bounty/best-curling-game-20261228-2125/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
@@ -15,6 +18,23 @@ floodlights and scoreboard cube are all drawn in code with hand-written WebGL.
 
 > Entry for the make.fun bounty **"Make the best curling game"**:
 > https://make.fun/bounty/best-curling-game-20261228-2125
+
+## Modes
+
+- **🏆 Tournament ladder** — 8 named rivals with distinct styles and skill
+  (Pippa “Guard” Lane, draw master Old Tomas, freeze artist Kenji Sato,
+  takeout queen Marta Voss, the Twins, button sniper Ingrid Halvorsen,
+  Dmitri “Hammer” Volkov, champion Aila Frost). Win to climb. Press **T**.
+- **⭐ 12 endgame challenges** — Button or Bust, Double Takeout, Crack Alley,
+  Aurora Bend, Steal the End, Champion's Shot… one stone, one goal. Press **N**.
+- **3 venues** — Aurora Arena (gusting wind), Glacier Dome (cracks
+  everywhere), Northpeak Open (mountain wind, fast sheet). Press **V**.
+- **🌌 Aurora wind** — visible aurora ribbons; gusts push stones sideways,
+  harder as they slow. The HUD shows live wind direction and strength.
+- **🧊 Cracking ice** — jagged crack patches add friction and kick stones
+  off line; sweep through them or route around.
+- **🏅 8 achievements** — Button Draw, Takeout, Sweep Carry, Wind Rider,
+  Crack Survivor, End Winner, Tournament Champion, Challenge Star.
 
 ## The match
 
@@ -44,6 +64,9 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 | **Hold SPACE, release** | Charge power and deliver |
 | **Hold S** | **Sweep!** Less friction, straighter line, ice spray |
 | **C** | Camera (follow / overhead) |
+| **T** | Tournament ladder (8 rivals) |
+| **N** | Next endgame challenge (12 total) |
+| **V** | Next venue (3 total) |
 | **R** | Restart match |
 
 SPDX-License-Identifier: MIT
